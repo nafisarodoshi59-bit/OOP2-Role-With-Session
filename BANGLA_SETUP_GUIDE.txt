@@ -1,0 +1,35 @@
+OOP2 INDIVIDUAL ASSIGNMENT: ROLE WITH SESSION
+বাংলা Setup Guide
+
+১) ZIP Extract করো।
+২) EmployeeManagementCRUD.sln Visual Studio 2022 দিয়ে Open করো।
+৩) SQL Server Management Studio খুলে (localdb)\MSSQLLocalDB-তে Connect করো।
+৪) Database/schema.sql ফাইলটি Open করে পুরো Script Execute করো।
+৫) Visual Studio-তে Build > Rebuild Solution করো। তারপর F5 চাপো।
+৬) Register করে তিনটি আলাদা account তৈরি করো। Registration করলে default role হবে Employee।
+৭) SQL-এ নিচের query চালিয়ে দুইটি account-এর role assign করো (username নিজের account অনুযায়ী বদলাবে):
+
+USE dbEmployeeDetails;
+UPDATE dbo.AppUsers SET Role=N'SuperAdmin' WHERE Username=N'admin_username';
+UPDATE dbo.AppUsers SET Role=N'HRManager' WHERE Username=N'hr_username';
+
+৮) এখন তিন account দিয়ে আলাদা আলাদা Login করে দেখাও:
+   SuperAdmin: Add, Update, Delete
+   HRManager: Add, Update
+   Employee: শুধু employee list/search দেখতে পারবে
+৯) Logout চাপলে Session clear হয়ে Login screen-এ ফিরে আসবে।
+
+মনে রাখবে:
+- সাধারণ Registration থেকে কেউ SuperAdmin/HRManager হতে পারবে না।
+- এই ZIP-এর source এখানে Visual Studio-তে compile/run করে পরীক্ষা করা হয়নি।
+- নিজের PC-তে Rebuild করে প্রতিটি role ও Logout পরীক্ষা করে তারপর video record করবে।
+
+
+REGISTRATION ERROR FIX (Role / Status column missing)
+1. SSMS open kore (localdb)\MSSQLLocalDB e connect korun.
+2. Database list theke dbEmployeeDetails select korun.
+3. Database/FIX_ROLE_STATUS_COLUMNS.sql open kore Execute korun.
+4. Result e dbo.AppUsers table-er Role ebong Status column dekhte paben.
+5. Visual Studio te Build > Rebuild Solution kore F5 din.
+
+Mone rakhben: App.config-er database name dbEmployeeDetails. Onno database-e query run korle error thakbe.

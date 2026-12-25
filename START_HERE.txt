@@ -1,0 +1,20 @@
+OOP2 ROLE WITH SESSION - START HERE
+
+1. Open EmployeeManagementCRUD.sln in Visual Studio 2022.
+2. In SQL Server Management Studio, connect to (localdb)\MSSQLLocalDB.
+3. Open and execute Database/schema.sql. This creates dbEmployeeDetails and the required tables.
+4. If you already have the old database and Registration shows "Invalid column name Role/Status",
+   execute Database/FIX_ROLE_STATUS_COLUMNS.sql against dbEmployeeDetails.
+   IMPORTANT: App.config uses Initial Catalog=dbEmployeeDetails. Do not run the script against master
+   or a different SQL Server instance.
+5. Build > Rebuild Solution, then press F5.
+6. Register a new account. New registrations receive the Employee role.
+7. To assign privileged roles, execute these examples after registering the accounts:
+   UPDATE dbo.AppUsers SET Role=N'SuperAdmin' WHERE Username=N'admin_username';
+   UPDATE dbo.AppUsers SET Role=N'HRManager' WHERE Username=N'hr_username';
+8. Log in separately as each account to test role-based dashboard permissions.
+
+DATABASE CONNECTION
+Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=dbEmployeeDetails;Integrated Security=True
+
+The application stores password hashes with per-user salts. It uses parameterized SQL.
